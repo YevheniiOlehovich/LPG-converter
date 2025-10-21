@@ -21,13 +21,16 @@ import {
   volumeToMolar,
 } from "../../helpers/index.js";
 
+// 🔹 Додали Метан і Гексани
 const components = [
+  "Метан",
   "Етан",
   "Пропан",
   "Ізобутан",
   "Н-Бутан",
   "Ізопентан",
   "Н-Пентан",
+  "Гексани",
 ];
 
 const dataTypes = ["масові", "молярні", "обʼємні"];
@@ -71,7 +74,7 @@ export default function App() {
           Object.entries(volumeToMass(inputFractions)).map(([k, v]) => [k, formatValue(v)])
         );
         newValues.молярні = Object.fromEntries(
-          Object.entries(massToMolar(newValues.масові)).map(([k, v]) => [k, formatValue(v)])
+          Object.entries(volumeToMolar(inputFractions)).map(([k, v]) => [k, formatValue(v)])
         );
       }
 
